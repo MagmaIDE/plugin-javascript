@@ -11,10 +11,6 @@
    :entry "main.janet"
    :languages ["javascript"]
    :extensions {"javascript" ["js" "jsx" "mjs" "cjs"]}
-   :lsp {"javascript" {:markers ["package.json" "jsconfig.json"]
-                       :single-file true
-                       :server-key "tsserver"
-                       :args ["--stdio"]}}
    :toolchains [{:id "javascript.pnpm"
                  :language "javascript"
                  :detect ["pnpm-lock.yaml"]

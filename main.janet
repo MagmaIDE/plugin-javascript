@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "javascript" "treesitter")
-(semantic/register-provider "javascript" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -19,9 +17,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "javascript"
-  {:command "npx" :args @["prettier" "--stdin-filepath" "dummy.js"]})
 
 # ── Test detection (Jest / Vitest / Node test) & run-gutter ──────────────────
 
@@ -95,7 +90,7 @@
 
 (command/define "javascript-doctor"
   (fn [&]
-    (def tools ["node" "npm" "pnpm" "typescript-language-server" "prettier" "eslint"])
+    (def tools ["node" "npm" "pnpm"])
     (def parts @[])
     (each t tools
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
@@ -119,3 +114,5 @@
 (framework/register {:id "react" :name "React" :kind "web" :files [] :dep-file "package.json" :dep-keys ["react" "react-dom"]})
 (framework/register {:id "tailwindcss" :name "Tailwind CSS" :kind "ui" :files ["tailwind.config.*"] :dep-file "package.json" :dep-keys ["tailwindcss"]})
 (framework/register {:id "storybook" :name "Storybook" :kind "ui" :files [".storybook"] :dep-file "package.json" :dep-keys ["storybook" "@storybook/react" "@storybook/vue3"]})
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
